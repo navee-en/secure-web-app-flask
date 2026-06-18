@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📊 Security Analytics Dashboard</h1>
+
+    <a href="/admin" class="btn">
+        ← Back to Admin Panel
+    </a>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Users</h3>
+            <p>{{ total_users }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Successful Logins</h3>
+            <p>{{ total_success }}</p>
+        </div>
+
+        <div class="card">
+            <h3>Failed Logins</h3>
+            <p>{{ total_failed }}</p>
+        </div>
+
+    </div>
+
+    <div class="dashboard-box">
+
+        <h2>Login Statistics</h2>
+
+        <canvas id="loginChart"></canvas>
+
+    </div>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('loginChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Successful',
+            'Failed'
+        ],
+
+        datasets: [{
+
+            label: 'Login Attempts',
+
+           data: [
+               Number("{{ total_success }}"),
+               Number("{{ total_failed }}")
+            ]
+
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

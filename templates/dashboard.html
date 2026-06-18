@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>👋 Welcome, {{ username }}</h1>
+
+    <div class="dashboard-box">
+
+        <h2>User Dashboard</h2>
+
+        <p>
+            You are successfully logged in.
+        </p>
+
+        <br>
+
+        <a href="/profile" class="btn">
+            Profile
+        </a>
+
+        <a href="/logout" class="btn">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
